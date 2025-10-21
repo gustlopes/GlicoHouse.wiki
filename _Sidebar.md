@@ -6,5 +6,5 @@
 - 🔗 [APIs e Integrações](apis-e-integrações)
 - 📘 [Guia de Uso](guia-de-uso)
 - 🧪 [Testes e Qualidade](testes-e-qualidade)
-- 🛠️ [Manutenção e Suporte](manutencao-e-suporte)
+- 🛠️ [Manutenção e Suporte](manutenção-e-suporte)
 - 🕓 [Changelog](changelog)
