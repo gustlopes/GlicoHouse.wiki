@@ -1,6 +1,6 @@
 Logs de Erros: Armazenados em /logs/app.log.
 
-Monitoramento: Feito via Prometheus e Grafana.
+Monitoramento: *
 
 Backup: Automático a cada 24h.
 
