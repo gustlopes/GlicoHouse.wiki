@@ -1,4 +1,4 @@
-- 🧠 [Visão Geral do Projeto](Visao-geral-do-projeto)
+- 🧠 [Visão Geral do Projeto](Visão-geral-do-projeto)
 - 🏗️ [Arquitetura do Sistema](arquitetura-do-sistema)
 - ⚙️ [Funcionalidades do Software](funcionalidades-do-software)
 - 🚀 [Requisitos Não Funcionais](requisitos-nao-funcionais)
