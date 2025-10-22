@@ -28,11 +28,6 @@
 * **Ambientes:** Dev/Stage/Prod, dados sanitizados; feature‑flags para lançamentos graduais.
 * **Observabilidade:** logs estruturados, tracing distribuído, métricas (latência, erro/endpoint), dashboards e alertas.
 
-## Métricas & KPIs
-
-* Conversão de checkout; AOV; churn/retensão.
-* Tempo médio de primeira resposta no chat; SLA de atendimento.
-* Erros 5xx/4xx por 1k req; P95/P99 de checkout e de busca.
 
 ## Checklist de Release (MVP)
 
