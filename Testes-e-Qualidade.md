@@ -8,7 +8,7 @@
 ## Automação
 
 * **Backend:** testes unit/integração com mocks dos gateways de pagamento/logística; testes de contrato (ex.: Pact) e cobertura mínima.
-* **Frontend/E2E:** Cypress/Playwright para jornadas críticas; ambientes dedicados; seed/reset de dados.
+* **Frontend/E2E:** Cypress para jornadas críticas; ambientes dedicados; seed/reset de dados.
 * **Performance:** carga para catálogo/checkout; teste de latência do chat; metas P95.
 
 ## Critérios de Aceite (exemplos)
