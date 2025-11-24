@@ -15,6 +15,13 @@ A API do GlicoHouse segue o padrão **REST**, fornecendo endpoints organizados p
 | **Formato de Resposta** | JSON |
 | **Autenticação** | JWT (Bearer Token) |
 | **Versão Atual** | v1 |
+
+---
+# Exemplos de Uso das APIs via Gateway
+
+Todas as APIs do sistema possuem suas próprias portas internas. Porém, por motivos de segurança e padronização, todas as chamadas externas devem ser feitas exclusivamente pela porta 8765, através do Gateway.
+
+Abaixo estão exemplos reais de uso das rotas principais:
 | **Manipulação de Erros** | Padronizada |
 | **Proteção de Rotas** | Middleware de autenticação |
 
