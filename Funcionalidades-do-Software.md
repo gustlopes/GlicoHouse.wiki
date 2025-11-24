@@ -1,179 +1,142 @@
-# Descrição Detalhada das Funcionalidades
-
-* Catálogo de Produtos: Visualização e busca por categoria, marca ou restrição alimentar.
-* Carrinho e Pagamento: Adição de produtos, cálculo automático de frete e pagamento seguro.
-* Chat com Profissionais: Comunicação direta e privada com nutricionistas e especialistas.
-* Área do Usuário: Histórico de compras, favoritos e controle de perfil.
-* Sistema Administrativo: Cadastro de produtos, gerenciamento de estoque e suporte.
-
-
-# Requisitos Funcionais
-
-## RF01 – O sistema deve permitir cadastro e login de usuários
-
-**Descrição:**
-O sistema deve permitir que novos usuários se cadastrem informando dados como nome, e-mail, senha e tipo de perfil (cliente ou profissional da saúde).
-Usuários cadastrados poderão acessar o sistema mediante autenticação por e-mail e senha.
-
-**Justificativa:**
-Garantir acesso controlado às funcionalidades personalizadas do sistema, como histórico de pedidos e chat com profissionais.
-
-**Entradas:**
-
-* Nome completo
-* E-mail
-* Senha
-* Confirmação de senha
-* Tipo de usuário (cliente / profissional)
-
-**Saídas:**
-
-* Confirmação de cadastro
-* Mensagem de sucesso ou erro (ex: “E-mail já cadastrado”)
-* Token de autenticação (JWT) em caso de login bem-sucedido
-
-**Pré-condição:**
-O usuário deve possuir um e-mail válido e não estar cadastrado anteriormente.
-
-**Pós-condição:**
-O usuário passa a ter acesso à sua área restrita (perfil, compras, chat etc.).
-
-**Exceções:**
-
-* E-mail já existente
-* Senha fraca ou inválida
-* Falha de conexão com o servidor
-
----
-
-## RF02 – O sistema deve disponibilizar um catálogo de produtos com filtros personalizados
-
-**Descrição:**
-O sistema deve apresentar um catálogo de produtos voltados ao público diabético, permitindo filtrar por categorias, tipo de diabetes, faixa de preço, valor nutricional e marca.
-
-**Justificativa:**
-Facilitar a busca e compra de produtos adequados, reduzindo o tempo de navegação e garantindo relevância dos resultados.
-
-**Entradas:**
-
-* Critérios de busca e filtros (ex: “baixo teor de açúcar”, “diabetes tipo 2”)
-
-**Saídas:**
-
-* Lista de produtos compatíveis com o filtro aplicado
-* Exibição de detalhes do produto (descrição, preço, foto, valor nutricional)
-
-**Pré-condição:**
-O banco de dados deve conter produtos cadastrados e categorizados.
-
-**Pós-condição:**
-O usuário visualiza apenas produtos relevantes à sua busca.
-
-**Exceções:**
-
-* Falha na comunicação com o banco de dados
-* Filtros inválidos ou sem resultados
-
----
-
-## RF03 – O sistema deve oferecer chat em tempo real com profissionais
-
-**Descrição:**
-O sistema deve permitir comunicação direta entre usuários e profissionais da saúde (nutricionistas, endocrinologistas etc.) via chat em tempo real.
-Mensagens devem ser trocadas instantaneamente e armazenadas para histórico de consultas.
-
-**Justificativa:**
-Oferecer suporte rápido e confiável, aumentando o valor agregado da plataforma e promovendo bem-estar ao público diabético.
-
-**Entradas:**
-
-* Mensagem de texto enviada pelo usuário
-* Mensagem de texto enviada pelo profissional
-
-**Saídas:**
-
-* Exibição em tempo real das mensagens trocadas
-* Histórico de conversas disponível no perfil do usuário
-
-**Pré-condição:**
-O usuário deve estar autenticado e o profissional deve estar disponível no sistema.
-
-**Pós-condição:**
-A conversa é registrada e associada às contas do usuário e do profissional.
-
-**Exceções:**
-
-* Profissional indisponível
-* Perda de conexão
-* Erro no servidor WebSocket
-
----
-
-## RF04 – O sistema deve registrar pedidos e pagamentos
-
-**Descrição:**
-O sistema deve permitir ao usuário finalizar a compra dos produtos selecionados, gerar o pedido e processar o pagamento via integração com um gateway (ex: Stripe ou PagSeguro).
-O status do pedido deve ser atualizado (pendente, pago, enviado, entregue).
-
-**Justificativa:**
-Permitir o funcionamento comercial da plataforma, registrando vendas e controlando o fluxo de pedidos.
-
-**Entradas:**
-
-* Itens do carrinho
-* Dados de entrega
-* Forma de pagamento
-
-**Saídas:**
-
-* Confirmação do pedido
-* Recibo digital ou e-mail de confirmação
-* Atualização no histórico de compras
-
-**Pré-condição:**
-O usuário deve estar logado e possuir produtos no carrinho.
-
-**Pós-condição:**
-O pedido é registrado e o pagamento processado com sucesso.
-
-**Exceções:**
-
-* Pagamento recusado
-* Falha de comunicação com o gateway
-* Estoque insuficiente
-
----
-
-## RF05 – O sistema deve gerar relatórios de vendas e uso
-
-**Descrição:**
-O sistema deve permitir que administradores acessem relatórios de desempenho contendo informações sobre volume de vendas, produtos mais vendidos, horários de pico e uso do chat.
-
-**Justificativa:**
-Auxiliar na tomada de decisões estratégicas, controle de estoque e avaliação de desempenho da plataforma.
-
-**Entradas:**
-
-* Parâmetros de filtro (período, tipo de produto, profissional etc.)
-
-**Saídas:**
-
-* Relatórios em formato visual (gráficos, tabelas)
-* Possibilidade de exportação em PDF/CSV
-
-**Pré-condição:**
-Existência de dados registrados de vendas e interações no sistema.
-
-**Pós-condição:**
-O administrador visualiza e exporta relatórios conforme critérios definidos.
-
-**Exceções:**
-
-* Falha de geração ou exportação
-* Período sem registros
-* Permissão insuficiente do usuário
-
-
-# Diagrama de Caso de Uso
-
-> EM CONSTRUÇÃO
+# Funcionalidades do Software
+
+As funcionalidades do GlicoHouse foram definidas para proporcionar uma experiência de compra simples, segura e direcionada ao público diabético. O sistema abrange desde a navegação no catálogo até o processo completo de checkout, oferecendo recursos organizados em módulos independentes, mas integrados entre si. A seguir estão descritas todas as funcionalidades implementadas e planejadas para as próximas versões.
+
+## 1. Home e Navegação Inicial
+
+A página inicial apresenta ao usuário uma visão geral do conteúdo disponível na plataforma.
+
+### Funcionalidades
+- Exibição de banners informativos.
+- Cards de categorias (ex.: alimentos, equipamentos, acessórios).
+- Seção de destaques e promoções.
+- Acesso rápido ao catálogo completo.
+- Barra de navegação para acesso direto às principais áreas do sistema.
+
+## 2. Catálogo de Produtos
+
+O catálogo é responsável por listar todos os produtos disponíveis para compra, permitindo que o usuário explore o estoque de forma organizada.
+
+### Funcionalidades
+- Listagem completa de produtos com imagem, nome, marca e preço.
+- Filtros avançados por:
+  - Marca
+  - Preço
+  - Categoria
+- Ordenação por relevância, menor preço, maior preço, etc.
+- Barra de busca para localizar produtos rapidamente.
+- Acesso ao botão “Adicionar ao Carrinho”.
+
+## 3. Página de Detalhes do Produto
+
+Apresenta uma visão aprofundada de cada item do catálogo.
+
+### Funcionalidades
+- Exibição de:
+  - Nome do produto
+  - Marca
+  - Preço
+  - Descrição detalhada
+  - Informações nutricionais (quando aplicável)
+- Botão para adicionar ou ajustar a quantidade no carrinho.
+- Sugestões de produtos relacionados.
+
+## 4. Carrinho de Compras
+
+O carrinho permite que o usuário revise e ajuste sua compra antes do checkout.
+
+### Funcionalidades
+- Visualização dos itens adicionados:
+  - Nome
+  - Marca
+  - Quantidade
+  - Preço unitário
+  - Preço total
+- Botões de aumentar/diminuir quantidade.
+- Botão de remover item.
+- Campo para inserir cupom de desconto.
+- Cálculo automático de:
+  - Subtotal
+  - Descontos aplicados
+  - Frete
+  - Informativo sobre quanto falta para atingir frete grátis.
+- Ações:
+  - Continuar comprando
+  - Finalizar compra
+
+## 5. Tela de Endereço (Etapa 1 do Checkout)
+
+É a primeira etapa do fluxo de checkout, onde o usuário informa seus dados de entrega.
+
+### Funcionalidades
+- Campos de cadastro de endereço:
+  - CEP
+  - Rua
+  - Número
+  - Complemento
+  - Bairro
+  - Cidade
+  - Estado
+- Validação dos campos obrigatórios.
+- Preenchimento automático de endereço via CEP (quando aplicável).
+- Progresso do checkout exibido no topo: `Endereço → Pagamento → Confirmação`
+
+## 6. Tela de Pagamento (Etapa 2 do Checkout)
+
+Etapa que reúne as opções de pagamento disponíveis no sistema.
+
+### Funcionalidades
+- Métodos de pagamento aceitos:
+  - Cartão de crédito
+  - Cartão de débito
+  - PIX
+- Campos completos para cadastro de cartões:
+  - Número do cartão
+  - Nome do titular
+  - Validade
+  - CVV
+- Parcelamento de valor total (para cartão de crédito)
+- Exibição automática de juros ao escolher mais parcelas.
+- Campo para inserir código promocional (caso não tenha sido aplicado no carrinho).
+- Resumo da compra ao lado, com:
+  - Itens adicionados
+  - Subtotal
+  - Valor do frete
+  - Total final
+
+## 7. Confirmação do Pedido (Etapa 3 do Checkout)
+
+Última etapa antes de finalizar a compra.
+
+### Funcionalidades
+- Resumo completo do pedido, com:
+  - Endereço de entrega
+  - Forma de pagamento escolhida
+  - Itens do pedido
+  - Valores consolidados
+- Botão “Confirmar Pedido”.
+- Geração do registro do pedido no sistema (mock ou integração futura com gateway de pagamento real).
+
+## 8. Área do Usuário (Conta)
+
+Permite que o usuário gerencie informações pessoais e acompanhe suas compras.
+
+### Funcionalidades implementadas
+- Login e autenticação de usuários.
+- Exibição de dados básicos do perfil.
+- Histórico completo de pedidos.
+- Acesso aos detalhes de pedidos anteriores.
+- Opção de logout.
+- Opção de login quando o usuário está deslogado.
+
+### Funcionalidades planejadas
+- Consulta especializada com profissionais de saúde (integração futura).
+
+## 9. Módulo de Cupons e Descontos
+
+Sistema responsável pela aplicação de promoções e descontos no fluxo de compra.
+
+### Funcionalidades
+- Validação de código de cupons informados pelo usuário.
+- Cálculo automático do desconto aplicado ao valor total.
+- Retorno de mensagens claras ao usuário (autorização ou rejeição do cupom).
