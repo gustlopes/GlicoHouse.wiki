@@ -1,139 +1,195 @@
-Perfeito! Aqui está o conteúdo **somente dos fluxos de trabalho principais e tutoriais**, formatado em Markdown **limpo**, pronto para colar no GitHub Wiki:
+# Guia de Uso – GlicoHouse
+
+Este guia apresenta de forma simples e objetiva como utilizar o sistema **GlicoHouse**, desde a navegação inicial até a finalização de um pedido.
 
 ---
 
-# Fluxos de Trabalho Principais
+## 1. Acessando o Sistema
 
-## 1. Criar uma Conta de Usuário
+Ao acessar o site, o usuário é direcionado à página inicial (**Home**), onde encontra:
 
-### Descrição
-
-Permite o registro de novos usuários (clientes ou profissionais da saúde) com autenticação segura.
-
-### Passos
-
-1. Acesse a tela inicial do aplicativo e toque em **“Criar Conta”**.
-2. Insira **Nome Completo**, **E-mail**, **Senha** e **Tipo de Usuário** (Cliente ou Profissional).
-3. Confirme os dados e clique em **“Cadastrar”**.
-4. O sistema valida o e-mail e senha.
-5. Exibe uma **mensagem de sucesso** e redireciona o usuário para a área restrita.
-
-### Dicas
-
-* Utilize senhas fortes (mínimo 8 caracteres, incluindo números e letras).
-* Caso o e-mail já esteja cadastrado, o sistema exibirá um aviso.
+- Destaques de produtos  
+- Banners informativos  
+- Botão de acesso rápido ao catálogo  
+- Campo de busca  
+- Ícones de navegação:
+  - Conta  
+  - Carrinho  
+  - Categorias  
 
 ---
 
-## 2. Explorar o Catálogo e Filtrar Produtos
+## 2. Navegação pelo Catálogo
 
-### Descrição
+O catálogo reúne todos os produtos disponíveis.
 
-Usuários podem visualizar o catálogo completo e aplicar filtros personalizados.
+### Filtros e Ordenações
 
-### Passos
+O usuário pode:
 
-1. Abra o menu principal e selecione **“Catálogo”**.
-2. Utilize a barra de busca ou aplique filtros como:
+- Filtrar por **marca**  
+- Filtrar por **faixa de preço**  
+- Ordenar por:
+  - Menor preço  
+  - Maior preço  
+  - Mais vendidos  
 
-   * Categoria (snacks, bebidas, suplementos, etc.)
-   * Tipo de diabetes
-   * Marca
-   * Faixa de preço
-   * Valor nutricional
-3. Toque em um produto para ver os **detalhes completos**, incluindo descrição, preço e tabela nutricional.
+### Ações na listagem
 
-### Dicas
+Na listagem de produtos é possível:
 
-* Filtros múltiplos podem ser combinados para buscas mais precisas.
-* Produtos sem estoque aparecem desabilitados.
-
----
-
-## 3. Adicionar Itens ao Carrinho e Finalizar a Compra
-
-### Descrição
-
-Permite ao usuário montar um carrinho, calcular o frete e efetuar o pagamento.
-
-### Passos
-
-1. Escolha um produto e toque em **“Adicionar ao Carrinho”**.
-2. Verifique os itens no **ícone de carrinho** no topo da tela.
-3. Clique em **“Finalizar Compra”**.
-4. Informe o **endereço de entrega** e escolha a **forma de pagamento** (ex: cartão, Pix, boleto).
-5. Confirme a operação.
-6. O sistema processa o pagamento e exibe o **recibo digital**.
-
-### Dicas
-
-* Pagamentos são processados por gateway seguro (ex: Stripe, PagSeguro).
-* O status do pedido pode ser acompanhado na área do usuário.
+- Visualizar imagem e especificações básicas  
+- Acessar a página de **detalhes do produto**  
+- Adicionar o item ao **carrinho** diretamente  
 
 ---
 
-## 4. Abrir o Menu de Usuário
+## 3. Página de Detalhes do Produto
 
-### Descrição
+Nesta tela o usuário encontra informações completas, como:
 
-A área do usuário concentra informações de perfil, histórico e favoritos.
-
-### Passos
-
-1. Toque no **ícone do perfil** (geralmente no canto superior direito).
-2. Acesse opções como:
-
-   * **Perfil** (editar nome, e-mail, senha)
-   * **Histórico de Compras**
-   * **Favoritos**
-   * **Sair da Conta**
-3. Salve qualquer alteração feita no perfil.
-
-### Dicas
-
-* Atualize seus dados de entrega e pagamento para evitar erros em pedidos futuros.
+- Nome, marca e descrição  
+- Preço e variações  
+- Composição e informações nutricionais (quando aplicável)  
+- Botão **“Adicionar ao Carrinho”**  
+- Recomendações de **produtos relacionados**  
 
 ---
 
-## 5. Abrir o Chat e Conversar com um Profissional
+## 4. Carrinho de Compras
 
-### Descrição
+Ao acessar o carrinho, o usuário visualiza:
 
-Canal direto entre usuários e profissionais da saúde, com mensagens em tempo real.
+### Itens adicionados
 
-### Passos
+- Nome  
+- Marca  
+- Preço  
+- Quantidade (com botões para aumentar/diminuir)  
+- Opção de **remover** o item  
 
-1. No menu principal, acesse **“Chat com Profissional”**.
-2. Selecione um especialista disponível (ex: nutricionista, endocrinologista).
-3. Digite sua mensagem e envie.
-4. A conversa é atualizada em tempo real.
-5. O histórico é salvo na sua conta para consultas futuras.
+### Cupom de desconto
 
-### Dicas
+- Campo para inserir **código promocional**  
+- Validação automática  
+- Atualização do **valor total**  
 
-* Horários de disponibilidade dos profissionais podem variar.
-* Mensagens enviadas durante a ausência do profissional ficam pendentes até resposta.
+### Resumo do pedido
+
+- Subtotal  
+- Frete  
+- Informativo de **“quanto falta para frete grátis”**  
+
+### Botões
+
+- **Finalizar compra**  
+- **Continuar comprando**  
 
 ---
 
-## 6. Acompanhar Status de Pedidos e Histórico
+## 5. Conta do Usuário
 
-### Descrição
+A seção **“Conta”** apresenta funcionalidades de gerenciamento.
 
-Permite acompanhar o progresso de cada pedido e visualizar o histórico completo de compras.
+### Quando deslogado
 
-### Passos
+- Botão **“Fazer Login”**  
+- Página de autenticação com campos de:
+  - E-mail  
+  - Senha  
 
-1. Vá em **Menu → Meus Pedidos**.
-2. Visualize o status do pedido:
+### Quando logado
 
-   * Pendente
-   * Pago
-   * Enviado
-   * Entregue
-3. Toque em um pedido para ver detalhes, itens comprados e comprovante.
+- Histórico de pedidos  
+- Dados pessoais  
+- Acompanhamento de **status do pedido**  
+- Opção de **logout**  
 
-### Dicas
+> Obs.: O chat com profissionais será integrado futuramente.
 
-* Pedidos entregues podem ser avaliados com feedback.
-* Use o histórico para repetir compras rapidamente.
+---
+
+## 6. Processo de Checkout
+
+O checkout acontece em **três etapas**:
+
+### 6.1 Endereço
+
+O usuário deve preencher ou confirmar:
+
+- CEP  
+- Rua  
+- Número  
+- Complemento  
+- Bairro  
+- Cidade  
+- Estado  
+
+O sistema pode preencher automaticamente alguns campos através da **API de CEP**.
+
+---
+
+### 6.2 Pagamento
+
+O sistema suporta:
+
+- Cartão de crédito  
+- Cartão de débito  
+- Pix  
+
+Os campos exibidos variam conforme a escolha.
+
+#### Para Cartão (crédito/débito)
+
+- Nome impresso  
+- Número do cartão  
+- Validade  
+- CVV  
+- Número de parcelas (quando **crédito**)  
+
+Em caso de parcelamento, o sistema exibe:
+
+- Taxa de juros aplicada  
+- Valor final da compra com a taxa inclusa  
+
+#### Para Pix
+
+- Geração de **QR Code**  
+- Código **copia e cola**  
+- Timer de validade do pagamento (opcional)  
+
+#### Cupom adicional
+
+- Campo para inserir **código promocional** também nesta etapa.
+
+---
+
+### 6.3 Confirmar Pedido
+
+A última etapa apresenta:
+
+- Resumo final dos itens  
+- Endereço de entrega  
+- Método de pagamento escolhido  
+- Total com frete e descontos  
+- Botão **“Confirmar Pedido”**  
+
+Após a confirmação:
+
+- O pedido é salvo no sistema  
+- O usuário é redirecionado para a **tela de sucesso**  
+- O status pode ser acompanhado na **área do usuário**  
+
+---
+
+## 7. Acompanhamento de Pedidos
+
+O usuário autenticado pode visualizar:
+
+- Lista de pedidos anteriores  
+- Status:
+  - Pendente  
+  - Aprovado  
+  - Enviado  
+  - Entregue  
+- Detalhamento completo de cada pedido 
