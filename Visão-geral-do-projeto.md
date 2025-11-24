@@ -1,37 +1,50 @@
-# Resumo do Projeto
+# Visão Geral do Projeto
 
-O projeto consiste em um sistema de comércio eletrônico especializado em produtos voltados para pessoas com diabetes. O objetivo é oferecer uma plataforma confiável, acessível e informativa, onde o público possa adquirir alimentos, equipamentos e acessórios adequados para o controle da glicose, além de contar com um chat integrado com profissionais de saúde para esclarecimento de dúvidas.
-A aplicação visa unir tecnologia, saúde e conveniência, criando um espaço digital seguro para o público diabético.
+## Resumo do Projeto
 
-# Problema que Soluciona
+O GlicoHouse é um sistema de comércio eletrônico voltado à venda de produtos relacionados ao monitoramento e controle da glicose. A plataforma segue o modelo de navegação de aplicativos de farmácia ou delivery, oferecendo uma experiência prática, intuitiva e organizada para os usuários.
 
-* Pessoas com diabetes frequentemente enfrentam dificuldade em encontrar produtos adequados às suas restrições alimentares e necessidades específicas. Além disso, há falta de suporte profissional rápido e acessível durante a compra.
-* O sistema soluciona esse problema ao centralizar produtos seguros e supervisionados, além de permitir atendimento direto com profissionais especializados dentro da própria plataforma.
+O objetivo principal é fornecer um ambiente confiável para aquisição de dispositivos, tiras reagentes, lancetas, acessórios e demais itens utilizados no acompanhamento da glicemia.  
 
-# Público-Alvo
+Futuramente, o sistema contará também com um chat integrado para suporte especializado, ampliando a acessibilidade e a autonomia do usuário.
 
-1. Pessoas diagnosticadas com diabetes tipo 1 ou tipo 2
-2. Familiares e cuidadores de pessoas com diabetes
-3. Profissionais de saúde interessados em divulgar serviços e orientar usuários
-4. Empresas fornecedoras de produtos para controle glicêmico
+---
 
+## Problema que Soluciona
+Pessoas que monitoram a glicose frequentemente enfrentam dificuldades em encontrar, comparar e adquirir produtos essenciais de forma rápida e confiável. A dispersão das lojas, a falta de padronização e a ausência de informações objetivas tornam o processo lento e pouco acessível.
 
-# Escopo do Projeto
+O GlicoHouse soluciona esse problema ao:
 
-**Incluído no escopo**:
+- Centralizar produtos específicos em um único ambiente digital.
+- Oferecer filtros, categorias e navegação clara.
+- Facilitar o processo de compra do início ao fim.
+- Proporcionar, no futuro, um canal direto de suporte via chat.
 
-1. Catálogo de produtos filtrados por tipo de diabetes e valor nutricional
+---
 
-2. Carrinho de compras e sistema de pagamento online
+## Público-Alvo
+- Pessoas que realizam monitoramento constante da glicose.
+- Usuários que necessitam de glicosímetros, tiras reagentes, lancetas e acessórios.
+- Familiares e cuidadores que buscam praticidade na compra.
+- Empresas e fornecedores de produtos para monitoramento glicêmico.
+- Profissionais interessados em futuramente oferecer suporte via chat.
 
-3. Chat em tempo real com nutricionistas e endocrinologistas
+---
 
-4. Área de login, histórico de pedidos e perfil do usuário
+## Escopo do Projeto
 
-**Fora do escopo**:
+### ✔ Incluído no Escopo (versão atual)
+- Catálogo de produtos específico para controle da glicose.
+- Sistema de filtros e ordenação (marca, preço, popularidade).
+- Carrinho de compras com cálculo de frete e cupom promocional.
+- Checkout dividido em etapas (Endereço → Pagamento → Confirmação).
+- Métodos de pagamento: crédito, débito e pix.
+- Cálculo de juros no parcelamento via cartão de crédito.
+- Área do usuário com login, informações básicas e histórico de pedidos.
+- Layout responsivo adaptado para dispositivos móveis.
 
-1. Atendimento médico remoto (teleconsulta)
-
-2. Entrega física própria (será terceirizada)
-
-3. Aplicativo mobile nativo (apenas versão web responsiva nesta fase)
+### 🚧 Planejado para versões futuras
+- Chat integrado com suporte especializado.
+- Recomendações personalizadas de produtos.
+- Sistema de avaliação e comentários.
+- Lista de favoritos.
