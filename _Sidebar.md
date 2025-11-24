@@ -1,7 +1,6 @@
 - 🧠 [Visão Geral do Projeto](Visão-geral-do-projeto)
 - 🏗️ [Arquitetura do Sistema](arquitetura-do-sistema)
 - ⚙️ [Funcionalidades do Software](funcionalidades-do-software)
-- 🔩 [Requisitos funcionais](requisitos-funcionais)
 - 🚀 [Requisitos Não Funcionais](requisitos-não-funcionais)
 - 🧩 [Instalação e Configuração](instalação-e-configuração)
 - 🔗 [APIs e Integrações](apis-e-integrações)
