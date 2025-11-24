@@ -1,109 +1,130 @@
 # Requisitos Não Funcionais
 
+Os requisitos não funcionais estabelecem padrões de qualidade, desempenho, segurança e usabilidade que o sistema **GlicoHouse** deve atender para garantir uma experiência confiável, eficiente e segura ao usuário.
+
 ---
 
-## RNF01 – Performance
+## RNF01 – Desempenho
 
-**Descrição:**
-O sistema deve apresentar desempenho adequado durante o uso, garantindo que o tempo médio de resposta para qualquer requisição de usuário **não exceda 5 segundos**, mesmo em horários de pico.
+### Descrição
+O sistema deve garantir tempos de resposta adequados e capacidade de atender múltiplos usuários simultaneamente.
 
-**Justificativa:**
-A performance é essencial para proporcionar uma boa experiência ao usuário, especialmente durante navegação em catálogos, consultas ao chat e finalização de pedidos.
+### Requisitos
+- O sistema deve carregar as páginas principais (Home, Catálogo e Carrinho) em até **3 segundos** em condições normais de rede
+- As requisições à API devem responder em até **800 ms** em média
+- O sistema deve ser capaz de atender, simultaneamente, no mínimo **200 usuários** sem perda perceptível de desempenho
 
-**Critérios de Aceitação:**
-
-* O tempo médio de resposta do servidor deve ser ≤ 5 segundos.
-* As operações críticas (login, compra, carregamento do catálogo) devem ter latência mínima.
-* O sistema deve utilizar cache e otimizações de banco de dados para reduzir atrasos.
+### Métricas
+| Métrica | Valor Esperado |
+|---------|----------------|
+| Tempo de carregamento de páginas | ≤ 3 segundos |
+| Tempo de resposta da API | ≤ 800 ms |
+| Usuários simultâneos | ≥ 200 |
 
 ---
 
 ## RNF02 – Segurança
 
-**Descrição:**
-O sistema deve garantir a **proteção dos dados pessoais e financeiros dos usuários**, impedindo acessos não autorizados, vazamentos ou modificações indevidas.
+### Descrição
+O sistema deve implementar mecanismos robustos de proteção de dados e controle de acesso.
 
-**Justificativa:**
-O comércio lida com informações sensíveis de clientes e profissionais (dados de login, transações, chat), exigindo altos padrões de segurança e conformidade legal.
+### Requisitos
+- Dados sensíveis (senhas, tokens, informações de pagamento) devem ser armazenados de forma **criptografada**
+- Deve existir controle de sessão e **expiração automática** após período de inatividade
+- A aplicação deve bloquear **tentativas de login por força bruta** após tentativas excessivas
+- Apenas usuários **autenticados** podem acessar o histórico de pedidos e informações pessoais
 
-**Critérios de Aceitação:**
-
-* Todas as senhas devem ser armazenadas com **hash seguro (bcrypt ou Argon2)**.
-* A comunicação entre cliente e servidor deve usar **HTTPS/TLS 1.2+**.
-* Implementação de **autenticação JWT** e controle de sessões.
-* Proteção contra ataques comuns (SQL Injection, XSS, CSRF).
-* Logs de segurança devem registrar tentativas de acesso indevido.
-
----
-
-## RNF03 – Escalabilidade
-
-**Descrição:**
-O sistema deve ser projetado para suportar o aumento gradual de usuários e transações, podendo **operar com até 5.000 usuários simultâneos** sem degradação perceptível de desempenho.
-
-**Justificativa:**
-O crescimento da base de clientes e da quantidade de acessos simultâneos requer infraestrutura escalável para manter estabilidade e rapidez.
-
-**Critérios de Aceitação:**
-
-* Uso de arquitetura modular e componentes desacoplados.
-* Suporte a balanceamento de carga (load balancing).
-* Capacidade de expansão horizontal (replicação de servidores e banco de dados).
-* Testes de estresse simulando ao menos 5.000 conexões simultâneas.
+### Medidas de Proteção
+- ✅ Criptografia em repouso (senhas, dados sensíveis)
+- ✅ Autenticação e autorização
+- ✅ Proteção contra força bruta
+- ✅ Controle de sessão
 
 ---
 
-## RNF04 – Usabilidade
+## RNF03 – Usabilidade
 
-**Descrição:**
-A interface deve ser **intuitiva, responsiva e acessível**, oferecendo uma experiência fluida em qualquer dispositivo (desktop, tablet, smartphone) e compatibilidade com **tecnologias assistivas**.
+### Descrição
+O sistema deve proporcionar uma experiência de usuário intuitiva e acessível.
 
-**Justificativa:**
-O público do sistema inclui pessoas de diferentes idades e necessidades visuais, portanto a usabilidade é fator essencial para garantir inclusão e facilidade de uso.
+### Requisitos
+- A interface deve ser **intuitiva**, com navegação clara e consistente entre as telas
+- O fluxo de compra deve ser **simples e direto**, exigindo o mínimo de passos possível
+- O sistema deve utilizar **tipografia legível**, contraste adequado e feedback visual em todas as ações do usuário
+- O usuário deve receber **mensagens claras** em casos de erro, validação e sucesso
 
-**Critérios de Aceitação:**
-
-* Layout responsivo e adaptativo (design mobile-first).
-* Contraste adequado entre texto e fundo (padrão WCAG AA).
-* Suporte a leitores de tela e navegação por teclado.
-* Feedbacks visuais e textuais claros em todas as ações (ex: envio de formulário, erro, sucesso).
-* Testes de usabilidade com usuários reais.
-
----
-
-## RNF05 – Disponibilidade
-
-**Descrição:**
-O sistema deve manter **uptime mínimo de 99%**, garantindo funcionamento contínuo, com tolerância a falhas e recuperação rápida em caso de interrupções.
-
-**Justificativa:**
-Como plataforma de e-commerce, a disponibilidade é crítica para não comprometer vendas e atendimento ao cliente.
-
-**Critérios de Aceitação:**
-
-* Monitoramento contínuo do servidor e banco de dados.
-* Backup automático diário.
-* Redundância em componentes críticos (banco, API, autenticação).
-* Recuperação do sistema em até 15 minutos após falha.
+### Princípios de UX
+- 🎯 Navegação intuitiva
+- 🎯 Fluxo de compra simplificado
+- 🎯 Feedback visual constante
+- 🎯 Mensagens claras e objetivas
 
 ---
 
-## RNF06 – Conformidade
+## RNF04 – Escalabilidade
 
-**Descrição:**
-O sistema deve estar em conformidade com a **Lei Geral de Proteção de Dados (LGPD)** e demais normas de privacidade aplicáveis, garantindo transparência e controle dos dados pelo usuário.
+### Descrição
+O sistema deve ser capaz de crescer em funcionalidades e capacidade sem comprometer sua estrutura.
 
-**Justificativa:**
-Cumprir a legislação vigente é obrigatório para assegurar a confiança do usuário e evitar sanções legais.
+### Requisitos
+- A arquitetura deve permitir **expansão de funcionalidades** sem necessidade de reestruturação total do código
+- O sistema deve suportar **aumento gradual** de usuários e produtos no catálogo
+- A API e o banco de dados devem ser capazes de receber otimizações de **cache** ou **distribuição de carga**
 
-**Critérios de Aceitação:**
-
-* Termos de uso e política de privacidade disponíveis e atualizados.
-* Consentimento explícito para coleta e uso de dados pessoais.
-* Opção de exclusão de conta e dados do usuário.
-* Registro de consentimento e histórico de alterações de privacidade.
-* Tratamento de dados conforme princípios da minimização e finalidade.
+### Capacidades
+- 📈 Expansão horizontal (mais usuários)
+- 📈 Expansão vertical (mais funcionalidades)
+- 📈 Otimização de cache
+- 📈 Distribuição de carga
 
 ---
 
-> **Observação:** Estes requisitos não tratam de funcionalidades diretas, mas de **características de qualidade** que o sistema deve manter continuamente ao longo de seu ciclo de vida.
+## RNF05 – Confiabilidade e Disponibilidade
+
+### Descrição
+O sistema deve manter-se operacional e recuperar-se rapidamente de eventuais falhas.
+
+### Requisitos
+- O sistema deve manter disponibilidade mínima de **99%** durante o período de operação
+- Deve ser capaz de se **recuperar rapidamente** de falhas, evitando perda de informações críticas
+- Os processos de checkout e pagamento devem possuir **tratamento de erro** para evitar transações duplicadas
+
+### Indicadores
+| Indicador | Meta |
+|-----------|------|
+| Disponibilidade (uptime) | ≥ 99% |
+| Tempo de recuperação (MTTR) | Mínimo possível |
+| Perda de dados críticos | 0% |
+
+---
+
+## RNF06 – Manutenibilidade
+
+### Descrição
+O código deve ser organizado de forma a facilitar manutenção e evolução.
+
+### Requisitos
+- O código deve ser **modular**, bem organizado e comentado quando necessário
+- A estrutura deve seguir **boas práticas de arquitetura** (componentização, separação de responsabilidades)
+- Atualizações e correções devem ser possíveis **sem interromper** todo o funcionamento do sistema
+
+### Boas Práticas
+- 🔧 Código modular
+- 🔧 Componentização
+- 🔧 Separação de responsabilidades
+- 🔧 Documentação adequada
+- 🔧 Versionamento de código
+
+---
+
+## RNF07 – Portabilidade
+
+### Descrição
+O sistema deve ser facilmente transportável entre diferentes ambientes de execução.
+
+### Requisitos
+- O sistema deve ser facilmente implantado em diferentes ambientes (**local**, **cloud**, **containers**)
+- O banco de dados deve permitir **migração** entre máquinas ou serviços sem reconfiguração extensiva
+
+### Ambientes Suportados
+- 🐳 Docker/Containers
