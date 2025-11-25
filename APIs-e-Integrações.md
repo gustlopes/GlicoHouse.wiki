@@ -139,10 +139,87 @@ Todas as integrações seguem as práticas de segurança abaixo:
 | **Validação** | Origem e rotas autenticadas |
 | **Monitoramento** | Logs e tracking de falhas |
 
-### Fluxo Seguro de Autenticação
-```mermaid
-graph LR
-    A[Cliente] --> B[API GlicoHouse]
-    B --> C[Validação JWT]
-    C --> D[Serviço Externo]
-    D --> E[Resposta Criptografada]
+
+Com certeza! Para formatar o seu texto com a mesma estrutura e estilo visual da imagem que você enviou (com os blocos de código escuros e bem definidos), você precisa organizar o conteúdo de forma separada para cada endpoint e usar a sintaxe Markdown corretamente.
+
+A chave é usar blocos de código cercados (com ```) e especificar a linguagem (`bash` para comandos cURL e `json` para os corpos de requisição/resposta).
+
+Abaixo está o texto formatado. Você pode copiar e colar isso diretamente na sua página da Wiki do GitHub.
+
+---
+
+# Exemplos de Uso
+
+Aqui estão exemplos práticos de como interagir com os principais endpoints da API.
+
+---
+
+## 🔐 Autenticação de Usuário
+
+Este endpoint é usado para autenticar um usuário e obter um token de acesso.
+
+**Método:** `POST`  
+**Endpoint:** `/auth/signin`  
+**URL Completa:** `http://localhost:8765/auth/signin`
+
+### Exemplo de Requisição
+
+**Body (corpo):**
+```json
+{
+  "email": "1254@gmail.com",
+  "password": "ola"
+}
+```
+
+### Retorno (200 OK)
+
+Em caso de sucesso, a API retorna os dados do usuário e o token JWT.
+
+```json
+{
+  "user": {
+    "id": 28,
+    "name": "Gemas",
+    "email": "1254@gmail.com",
+    "type": "Common",
+    "username": "1254@gmail.com",
+    "enabled": true,
+    "credentialsNonExpired": true,
+    "accountNonExpired": true,
+    "accountNonLocked": true
+  },
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MjgsInR5cGUiOiJ... (token reduzido)"
+}
+```
+
+---
+
+## 📍 Consulta de Endereço por CEP
+
+Este endpoint busca as informações de um endereço a partir de um CEP.
+
+**Método:** `GET`  
+**Endpoint:** `/enderecos/{cep}`
+
+### Exemplo de Requisição (cURL)
+
+A requisição é feita diretamente na URL, passando o CEP desejado.
+
+```bash
+curl -X GET http://localhost:8765/enderecos/99070000
+```
+
+### Retorno (200 OK)
+
+A API retorna os detalhes do endereço correspondente ao CEP.
+
+```json
+{
+  "cep": "99070-000",
+  "logradouro": "Avenida Presidente Vargas",
+  "bairro": "Vila Rodrigues",
+  "cidade": "Passo Fundo",
+  "uf": "RS"
+}
+```
