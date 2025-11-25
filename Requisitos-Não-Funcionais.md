@@ -1,130 +1,193 @@
-# Requisitos Não Funcionais
 
-Os requisitos não funcionais estabelecem padrões de qualidade, desempenho, segurança e usabilidade que o sistema **GlicoHouse** deve atender para garantir uma experiência confiável, eficiente e segura ao usuário.
 
----
+# Requisitos Não Funcionais – GlicoHouse
 
-## RNF01 – Desempenho
-
-### Descrição
-O sistema deve garantir tempos de resposta adequados e capacidade de atender múltiplos usuários simultaneamente.
-
-### Requisitos
-- O sistema deve carregar as páginas principais (Home, Catálogo e Carrinho) em até **3 segundos** em condições normais de rede
-- As requisições à API devem responder em até **800 ms** em média
-- O sistema deve ser capaz de atender, simultaneamente, no mínimo **200 usuários** sem perda perceptível de desempenho
-
-### Métricas
-| Métrica | Valor Esperado |
-|---------|----------------|
-| Tempo de carregamento de páginas | ≤ 3 segundos |
-| Tempo de resposta da API | ≤ 800 ms |
-| Usuários simultâneos | ≥ 200 |
+Os requisitos não funcionais do GlicoHouse definem padrões de desempenho, segurança, escalabilidade, usabilidade e confiabilidade necessários para garantir uma experiência fluida, segura e acessível ao público diabético que utiliza a plataforma para compras de produtos especializados.
 
 ---
 
-## RNF02 – Segurança
+## Performance
 
-### Descrição
-O sistema deve implementar mecanismos robustos de proteção de dados e controle de acesso.
+### Tempo de Resposta
 
-### Requisitos
-- Dados sensíveis (senhas, tokens, informações de pagamento) devem ser armazenados de forma **criptografada**
-- Deve existir controle de sessão e **expiração automática** após período de inatividade
-- A aplicação deve bloquear **tentativas de login por força bruta** após tentativas excessivas
-- Apenas usuários **autenticados** podem acessar o histórico de pedidos e informações pessoais
+- **Operações comuns** (exibição de catálogo, busca de produtos, abertura do carrinho, aplicação de cupons): **≤ 2 segundos**
+- **Renderização da Home** (incluindo banners e categorias): **≤ 1,5 segundo** em conexões móveis
 
-### Medidas de Proteção
-- ✅ Criptografia em repouso (senhas, dados sensíveis)
-- ✅ Autenticação e autorização
-- ✅ Proteção contra força bruta
-- ✅ Controle de sessão
+### Tempo Máximo de Operações Críticas
 
----
+- **Regras de checkout** (cálculo de frete, cupom e total final): **≤ 2 segundos**
+- **Finalização do pedido** e geração do registro: **≤ 3 segundos**
 
-## RNF03 – Usabilidade
+### Testes e Benchmarks
 
-### Descrição
-O sistema deve proporcionar uma experiência de usuário intuitiva e acessível.
+- **Ferramentas utilizadas**: JMeter ou Postman
+- **Carga suportada**: 300 requisições simultâneas sem degradação perceptível
 
-### Requisitos
-- A interface deve ser **intuitiva**, com navegação clara e consistente entre as telas
-- O fluxo de compra deve ser **simples e direto**, exigindo o mínimo de passos possível
-- O sistema deve utilizar **tipografia legível**, contraste adequado e feedback visual em todas as ações do usuário
-- O usuário deve receber **mensagens claras** em casos de erro, validação e sucesso
+### Indicadores de Desempenho
 
-### Princípios de UX
-- 🎯 Navegação intuitiva
-- 🎯 Fluxo de compra simplificado
-- 🎯 Feedback visual constante
-- 🎯 Mensagens claras e objetivas
+| Métrica | Valor Esperado | Ferramenta |
+|---------|----------------|------------|
+| **Tempo médio das requisições REST** | ≤ 2s | JMeter |
+| **Tempo de autenticação/login** | ≤ 1,5s | Postman |
+| **Taxa de erro HTTP 5xx** | ≤ 0,1% | Logs da API |
+| **Tempo de cálculo de frete + cupom** | ≤ 2s | Testes integrados |
+| **Disponibilidade mensal** | ≥ 99,5% | Monitoramento de uptime |
 
 ---
 
-## RNF04 – Escalabilidade
+## Segurança
 
-### Descrição
-O sistema deve ser capaz de crescer em funcionalidades e capacidade sem comprometer sua estrutura.
+### Autenticação e Autorização
 
-### Requisitos
-- A arquitetura deve permitir **expansão de funcionalidades** sem necessidade de reestruturação total do código
-- O sistema deve suportar **aumento gradual** de usuários e produtos no catálogo
-- A API e o banco de dados devem ser capazes de receber otimizações de **cache** ou **distribuição de carga**
+- **Autenticação baseada em JWT** com renovação segura de token
+- **Controle de permissões** para usuários autenticados (conta, histórico de pedidos)
+- **Expiração de sessões** após 30 minutos de inatividade
 
-### Capacidades
-- 📈 Expansão horizontal (mais usuários)
-- 📈 Expansão vertical (mais funcionalidades)
-- 📈 Otimização de cache
-- 📈 Distribuição de carga
+### Criptografia e Proteção de Dados
 
----
+- **Senhas**: armazenadas utilizando criptografia
 
-## RNF05 – Confiabilidade e Disponibilidade
+### Proteção contra Ameaças
 
-### Descrição
-O sistema deve manter-se operacional e recuperar-se rapidamente de eventuais falhas.
+- **Prevenção ativa** de SQL Injection, XSS, CSRF
+- **Validação de entrada** em todas as APIs
+- **Logs de auditoria** para ações de risco:
+  - Atualização de dados de usuário
+  - Reutilização de cupons
 
-### Requisitos
-- O sistema deve manter disponibilidade mínima de **99%** durante o período de operação
-- Deve ser capaz de se **recuperar rapidamente** de falhas, evitando perda de informações críticas
-- Os processos de checkout e pagamento devem possuir **tratamento de erro** para evitar transações duplicadas
+### Backup e Recuperação
 
-### Indicadores
-| Indicador | Meta |
-|-----------|------|
-| Disponibilidade (uptime) | ≥ 99% |
-| Tempo de recuperação (MTTR) | Mínimo possível |
-| Perda de dados críticos | 0% |
+- **Backup automático diário** do banco de dados
+- **Retenção**: 30 dias
+- **Restauração rápida** em caso de falhas ou perda de dados
 
 ---
 
-## RNF06 – Manutenibilidade
+## Escalabilidade
 
-### Descrição
-O código deve ser organizado de forma a facilitar manutenção e evolução.
+### Arquitetura
 
-### Requisitos
-- O código deve ser **modular**, bem organizado e comentado quando necessário
-- A estrutura deve seguir **boas práticas de arquitetura** (componentização, separação de responsabilidades)
-- Atualizações e correções devem ser possíveis **sem interromper** todo o funcionamento do sistema
+- **Estrutura modular** com serviços separados:
+  - Catálogo
+  - Carrinho
+  - Checkout
+  - Cupons
+  - Usuários
 
-### Boas Práticas
-- 🔧 Código modular
-- 🔧 Componentização
-- 🔧 Separação de responsabilidades
-- 🔧 Documentação adequada
-- 🔧 Versionamento de código
+### Deploy e Conteinerização
+
+- **Docker**: aplicações empacotadas
+- **Orquestração**: Kubernetes ou Docker Compose
+
+### Escalabilidade Horizontal
+
+- **Instâncias múltiplas** de serviços de catálogo ou checkout
+- **Suporte ao aumento do tráfego**
+
+### Banco de Dados (PostgreSQL)
+
+- **Índices otimizados** para busca rápida por marca, preço e categoria
+- **Replicação para leitura**
+- **Capacidade inicial**: até 5.000 usuários registrados e 500 acessos simultâneos
 
 ---
 
-## RNF07 – Portabilidade
+## Usabilidade
 
-### Descrição
-O sistema deve ser facilmente transportável entre diferentes ambientes de execução.
+### Design e Interface
 
-### Requisitos
-- O sistema deve ser facilmente implantado em diferentes ambientes (**local**, **cloud**, **containers**)
-- O banco de dados deve permitir **migração** entre máquinas ou serviços sem reconfiguração extensiva
+- **Interface limpa** e organizada
+- **Destaque** para informações nutricionais relevantes ao público diabético
+- **Cores e elementos visuais suaves** para reduzir fadiga ocular
+- **Identificação clara** de promoções, cupons e valores nutricionais
 
-### Ambientes Suportados
-- 🐳 Docker/Containers
+### Experiência do Usuário (UX)
+
+#### Fluxo de Navegação Simples
+```
+Home → Catálogo → Detalhes → Carrinho → Checkout
+```
+
+#### Mensagens Claras para:
+- Campo inválido
+- Cupom aplicado ou recusado
+- Falta de itens no estoque
+- **Feedback visual e sonoro mínimo** para evitar distrações e preservar acessibilidade
+
+### Acessibilidade
+
+- **Layout totalmente responsivo** e adaptado para dispositivos móveis
+- **Contrastes adequados** para pessoas com leve deficiência visual
+- **Campos e botões grandes** facilitando toque em smartphones
+- **Ícones e fontes legíveis**
+
+### Compatibilidade
+
+#### Navegadores Suportados
+- Chrome
+- Firefox
+- Edge
+
+#### Dispositivos
+- **Android** (via Expo ou aplicação mobile dedicada)
+
+---
+
+## Confiabilidade e Disponibilidade
+
+### Disponibilidade
+
+- **Disponibilidade mínima**: 99,5% por mês
+- **Manutenção**: janelas programadas fora do horário comercial
+
+### Monitoramento
+
+- **Monitoramento contínuo** do uptime
+- **Logs unificados** para:
+  - Erros
+  - Navegação
+  - Eventos críticos (checkout, cupons, pagamento)
+
+### Tolerância a Falhas
+
+#### Mecanismos de Retry para:
+- Cálculo de frete
+- Validação de cupons
+- Criação de pedidos
+
+#### Scripts Automáticos
+- Reinicialização em caso de falhas
+
+### Integridade de Dados
+
+#### Garantia de Consistência no Checkout
+- **Carrinho sempre sincronizado**
+- **Regras de cupom não duplicadas**
+- **Valores recalculados automaticamente**
+
+---
+
+## Manutenibilidade
+
+- **Código modular** independente:
+  - Catálogo
+  - Carrinho
+  - Checkout
+  - Usuário
+  - Cupons
+- **Documentação das APIs** atualizada via Swagger/OpenAPI
+
+### Testes
+
+- **Testes unitários** e integrados
+- **Cobertura do fluxo de compra**:
+  - Cálculo de frete
+  - Cupons
+  - Autenticação
+
+### Extensibilidade
+
+#### Arquitetura Preparada para Adicionar:
+- **Recomendação nutricional**
+- **Integração com nutricionistas** e profissionais de saúde (futuro)
+- **Novos meios de pagamento**
