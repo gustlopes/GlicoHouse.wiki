@@ -146,26 +146,3 @@ graph LR
     B --> C[Validação JWT]
     C --> D[Serviço Externo]
     D --> E[Resposta Criptografada]
-```
-
----
-
-## 🔄 Fluxo Geral de Integração no Checkout
-
-```mermaid
-sequenceDiagram
-    participant U as Usuário
-    participant G as GlicoHouse
-    participant C as API CEP
-    participant P as Gateway Pagamento
-    
-    U->>G: Envia endereço
-    G->>C: Valida CEP
-    C-->>G: Dados do endereço
-    U->>G: Escolhe pagamento
-    G->>P: Calcula juros (parcelamento)
-    P-->>G: Valores atualizados
-    G->>G: Cria pedido no banco
-    G->>P: Processa transação
-    P-->>G: Confirmação
-    G->>U: Redireciona para sucesso
